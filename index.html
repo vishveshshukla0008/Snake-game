@@ -1,33 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake-game</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
+  <body>
     <main>
-        <section>
-            <div class="infos">
-                <div class="info">
-                    <h3>High Score <span id="high-score">0</span></h3>
-                </div>
-                <div class="info">
-                    <h3>Score <span id="score">0</span></h3>
-                </div>
-                <div class="info">
-                    <h3>Time <span id="time">12:00</span></h3>
-                </div>
-            </div>
-            <div class="board">
-
-            </div>
-        </section>
+      <section>
+        <div class="infos">
+          <div class="info">
+            <h3>High Score <span id="high-score">0</span></h3>
+          </div>
+          <div class="info">
+            <h3>Score <span id="score">0</span></h3>
+          </div>
+          <div class="info">
+            <h3>Time <span id="time">12:00</span></h3>
+          </div>
+        </div>
+        <div class="board"></div>
+      </section>
+      <div class="start-modal">
+        <div class="modal-blur"></div>
+        <div class="content">
+          <h1>Welcome to Snake Game</h1>
+          <h2>Click on Play Button or press Enter to play the button</h2>
+          <button id="play-btn">Play</button>
+        </div>
+      </div>
+      <div class="game-over-modal hide">
+        <div class="modal-blur"></div>
+        <div class="content">
+          <h1>Game Over</h1>
+          <h2>Please click reset button to restart the game</h2>
+          <button id="restart-btn">Restart</button>
+        </div>
+      </div>
     </main>
     <script src="script.js"></script>
-</body>
-
+  </body>
 </html>
