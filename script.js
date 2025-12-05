@@ -1,16 +1,24 @@
-const startButton = document.querySelector("#play-btn");
-const restartButton = document.querySelector("#restart-btn");
+let scoreText = document.getElementById("score")
+let highScoreText = document.getElementById("high-score");
+let timeText = document.getElementById("time")
 
-const modal = document.querySelector(".start-modal");
-const gameModal = document.querySelector(".game-over-modal");
 
 const board = document.querySelector(".board");
+highScoreText.textContent = localStorage.getItem("highscore") || 0;
+
+let score = 0;
 
 const blockHeight = 30;
 const blockWidth = 30;
 
 const totalColumns = Math.floor(board.clientWidth / blockWidth);
 const totalRows = Math.floor(board.clientHeight / blockHeight);
+
+const modal = document.querySelector(".start-modal");
+const gameModal = document.querySelector(".game-over-modal");
+
+const startButton = document.querySelector("#play-btn");
+const restartButton = document.querySelector("#restart-btn");
 
 let food = {
   x: Math.floor(Math.random() * totalRows),
@@ -24,13 +32,13 @@ let snake = [{ x: 5, y: 2 }];
 let direction = "right";
 
 let state = null;
+let timeInterval = null;
 
 for (let i = 0; i < totalRows; i++) {
   for (let j = 0; j < totalColumns; j++) {
     let block = document.createElement("div");
     block.classList.add("block");
     board.appendChild(block);
-    block.textContent = `(${i},${j})`;
     blocks[`(${i},${j})`] = block;
   }
 }
@@ -48,11 +56,31 @@ startButton.addEventListener("click", () => {
   state = setInterval(() => {
     renderSnake();
   }, 300);
+  setTimer()
 });
 
 restartButton.addEventListener("click", () => {
-  restartGame(); // to do 
+  restartGame() // to do 
 });
+
+function setTimer() {
+  let [min, sec] = timeText.textContent.split(":").map(Number);
+  min = 0;
+  sec = 0;
+  timeInterval = setInterval(() => {
+    if (sec == 59) {
+      min++;
+      sec = 0;
+    } else {
+      sec++;
+    }
+    let minStr = String(min).padStart(2, "0");
+    let secStr = String(sec).padStart(2, "0");
+
+    timeText.textContent = `${minStr}:${secStr}`;
+
+  }, 1000)
+}
 
 function renderSnake() {
   let head = { ...snake[0] };
@@ -68,6 +96,13 @@ function renderSnake() {
       x: Math.floor(Math.random() * totalRows),
       y: Math.floor(Math.random() * totalColumns),
     };
+    score += 10;
+    scoreText.textContent = score;
+    if (score > Number(highScoreText.textContent)) {
+      highScoreText.textContent = score;
+      localStorage.setItem("highscore", score.toString())
+      highScoreText.style.color = "rgb(0, 255, 0)"
+    }
     blocks[`(${food.x},${food.y})`].classList.add("food");
   }
 
@@ -77,9 +112,10 @@ function renderSnake() {
     head.y < 0 ||
     head.y >= totalColumns
   ) {
-    // alert("Game Over")
     gameModal.classList.remove("hide");
     clearInterval(state);
+    clearInterval(timeInterval)
+    timeText.textContent = "00:00"
     return;
   }
 
@@ -97,8 +133,24 @@ function removeSnake() {
 }
 
 function restartGame() {
+
+  removeSnake()
+  setTimer();
+  score = 0;
+  scoreText.textContent = score;
+  blocks[`(${food.x},${food.y})`].classList.toggle("food");
+  food = {
+    x: Math.floor(Math.random() * totalRows),
+    y: Math.floor(Math.random() * totalColumns),
+  };
+  blocks[`(${food.x},${food.y})`].classList.add("food");
+  direction = "right";
+  snake = [{ x: 5, y: 2 }]
+
   gameModal.classList.add("hide");
   state = setInterval(() => {
     renderSnake();
   }, 300);
 }
+
+

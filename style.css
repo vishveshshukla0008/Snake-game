@@ -86,8 +86,8 @@ main .start-modal .modal-blur,
 main .game-over-modal .modal-blur {
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
   filter: brightness(0.25);
   background: transparent;
   pointer-events: none;
@@ -110,14 +110,19 @@ main .game-over-modal .content button {
   padding: var(--space-lg) var(--space-2xl);
   border-radius: var(--border-radius-2xl);
   border: none;
-  background-color: rgb(153, 255, 0);
+  background-color: rgba(255, 251, 0, 0.884);
   cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  text-align: center;
 }
 main .start-modal .content button:active,
 main .game-over-modal .content button:active {
-  background-color: green;
+  background-color: rgba(255, 251, 0, 0.61);
   scale: 0.97;
 }
+main .start-modal .content h1,
 main .game-over-modal .content h1 {
   color: red !important;
 }
